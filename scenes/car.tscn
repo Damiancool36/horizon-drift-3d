@@ -1,0 +1,164 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/car_controller.gd" id="1_car_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(1.9, 0.7, 4.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(1.9, 0.65, 4.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint"]
+albedo_color = Color(0.95, 0.24, 0.16, 1)
+metallic = 0.55
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabin"]
+size = Vector3(1.55, 0.55, 2.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+albedo_color = Color(0.12, 0.18, 0.26, 1)
+metallic = 0.3
+roughness = 0.12
+
+[sub_resource type="BoxMesh" id="BoxMesh_light"]
+size = Vector3(0.32, 0.16, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brake"]
+albedo_color = Color(1, 0.12, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.15, 0.1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boost"]
+albedo_color = Color(0.25, 0.75, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.75, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_flame"]
+top_radius = 0.02
+bottom_radius = 0.14
+height = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+top_radius = 0.38
+bottom_radius = 0.38
+height = 0.26
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tire"]
+albedo_color = Color(0.1, 0.11, 0.12, 1)
+roughness = 0.88
+
+[node name="Car" type="VehicleBody3D"]
+collision_layer = 2
+collision_mask = 5
+mass = 1200.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.25, 0)
+script = ExtResource("1_car_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("BoxMesh_body")
+material_override = SubResource("StandardMaterial3D_paint")
+
+[node name="CabinMesh" type="MeshInstance3D" parent="BodyMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.15)
+mesh = SubResource("BoxMesh_cabin")
+material_override = SubResource("StandardMaterial3D_glass")
+
+[node name="BrakeLightLeft" type="MeshInstance3D" parent="BodyMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.08, 2.16)
+visible = false
+mesh = SubResource("BoxMesh_light")
+material_override = SubResource("StandardMaterial3D_brake")
+
+[node name="BrakeLightRight" type="MeshInstance3D" parent="BodyMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.08, 2.16)
+visible = false
+mesh = SubResource("BoxMesh_light")
+material_override = SubResource("StandardMaterial3D_brake")
+
+[node name="BoostFlameLeft" type="MeshInstance3D" parent="BodyMesh"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.45, -0.15, 2.5)
+visible = false
+mesh = SubResource("CylinderMesh_flame")
+material_override = SubResource("StandardMaterial3D_boost")
+
+[node name="BoostFlameRight" type="MeshInstance3D" parent="BodyMesh"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.45, -0.15, 2.5)
+visible = false
+mesh = SubResource("CylinderMesh_flame")
+material_override = SubResource("StandardMaterial3D_boost")
+
+[node name="FrontLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.38, -1.35)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.38
+wheel_rest_length = 0.18
+wheel_friction_slip = 2.8
+suspension_travel = 0.25
+suspension_stiffness = 38.0
+damping_compression = 3.2
+damping_relaxation = 3.8
+
+[node name="WheelMesh" type="MeshInstance3D" parent="FrontLeft"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="FrontRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.38, -1.35)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.38
+wheel_rest_length = 0.18
+wheel_friction_slip = 2.8
+suspension_travel = 0.25
+suspension_stiffness = 38.0
+damping_compression = 3.2
+damping_relaxation = 3.8
+
+[node name="WheelMesh" type="MeshInstance3D" parent="FrontRight"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="RearLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.38, 1.35)
+use_as_traction = true
+wheel_radius = 0.38
+wheel_rest_length = 0.18
+wheel_friction_slip = 2.6
+suspension_travel = 0.25
+suspension_stiffness = 38.0
+damping_compression = 3.2
+damping_relaxation = 3.8
+
+[node name="WheelMesh" type="MeshInstance3D" parent="RearLeft"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="RearRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.38, 1.35)
+use_as_traction = true
+wheel_radius = 0.38
+wheel_rest_length = 0.18
+wheel_friction_slip = 2.6
+suspension_travel = 0.25
+suspension_stiffness = 38.0
+damping_compression = 3.2
+damping_relaxation = 3.8
+
+[node name="WheelMesh" type="MeshInstance3D" parent="RearRight"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
