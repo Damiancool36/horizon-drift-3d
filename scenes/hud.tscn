@@ -1,0 +1,162 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud_script"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud_script")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 72.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreLabel" type="Label" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "SCORE: 0  |  RINGS: 0"
+
+[node name="Spacer" type="Control" parent="RootControl/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CameraButton" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="ResetButton" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "RESET"
+
+[node name="SteerPad" type="HBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -140.0
+offset_right = 288.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="LeftButton" type="Button" parent="RootControl/SteerPad"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 36
+text = "◀"
+
+[node name="RightButton" type="Button" parent="RootControl/SteerPad"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 36
+text = "▶"
+
+[node name="Cluster" type="VBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -98.0
+offset_right = 120.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SpeedLabel" type="Label" parent="RootControl/Cluster"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0 KM/H"
+horizontal_alignment = 1
+
+[node name="BoostBar" type="ProgressBar" parent="RootControl/Cluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 22)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="Pedals" type="GridContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -264.0
+offset_top = -232.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="DriftButton" type="Button" parent="RootControl/Pedals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 90)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "DRIFT"
+
+[node name="BoostButton" type="Button" parent="RootControl/Pedals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 90)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "NITRO"
+
+[node name="BrakeButton" type="Button" parent="RootControl/Pedals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 105)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "BRAKE"
+
+[node name="GasButton" type="Button" parent="RootControl/Pedals"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 105)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "GAS"
